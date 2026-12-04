@@ -300,19 +300,14 @@ pub struct AutoLaunchBuilder {
 
     pub app_path: Option<String>,
 
-    #[cfg(target_os = "macos")]
     pub macos_launch_mode: MacOSLaunchMode,
 
-    #[cfg(target_os = "macos")]
     pub bundle_identifiers: Option<Vec<String>>,
 
-    #[cfg(target_os = "macos")]
     pub agent_extra_config: Option<String>,
 
-    #[cfg(windows)]
     pub windows_enable_mode: WindowsEnableMode,
 
-    #[cfg(any(target_os = "linux", target_os = "freebsd"))]
     pub linux_launch_mode: LinuxLaunchMode,
 
     pub args: Option<Vec<String>>,
@@ -372,78 +367,54 @@ impl AutoLaunchBuilder {
 
     /// Set the [`MacOSLaunchMode`].
     /// This setting only works on macOS
-    #[allow(unused_variables)]
     pub fn set_macos_launch_mode(&mut self, mode: MacOSLaunchMode) -> &mut Self {
-        #[cfg(target_os = "macos")]
-        {
-            self.macos_launch_mode = mode;
-        }
+        self.macos_launch_mode = mode;
         self
     }
 
     /// Set the `use_launch_agent` (deprecated: use `set_macos_launch_mode` instead)
     /// This setting only works on macOS
     #[deprecated(since = "0.6.0", note = "Use `set_macos_launch_mode` instead")]
-    #[allow(unused_variables)]
     pub fn set_use_launch_agent(&mut self, use_launch_agent: bool) -> &mut Self {
-        #[cfg(target_os = "macos")]
-        {
-            self.macos_launch_mode = if use_launch_agent {
-                MacOSLaunchMode::LaunchAgent
-            } else {
-                MacOSLaunchMode::AppleScript
-            };
-        }
+        self.macos_launch_mode = if use_launch_agent {
+            MacOSLaunchMode::LaunchAgent
+        } else {
+            MacOSLaunchMode::AppleScript
+        };
         self
     }
 
     /// Set the `bundle_identifiers`
     /// This setting only works on macOS
-    #[allow(unused_variables)]
     pub fn set_bundle_identifiers(&mut self, bundle_identifiers: &[impl AsRef<str>]) -> &mut Self {
-        #[cfg(target_os = "macos")]
-        {
-            self.bundle_identifiers = Some(
-                bundle_identifiers
-                    .iter()
-                    .map(|s| s.as_ref().to_string())
-                    .collect(),
-            );
-        }
+        self.bundle_identifiers = Some(
+            bundle_identifiers
+                .iter()
+                .map(|s| s.as_ref().to_string())
+                .collect(),
+        );
         self
     }
 
     /// Set raw XML entries appended to the Launch Agent dictionary.
     /// Unlike ordinary text fields, this fragment is not XML-escaped.
     /// This setting only works on macOS
-    #[allow(unused_variables)]
     pub fn set_agent_extra_config(&mut self, config: &str) -> &mut Self {
-        #[cfg(target_os = "macos")]
-        {
-            self.agent_extra_config = Some(config.into());
-        }
+        self.agent_extra_config = Some(config.into());
         self
     }
 
     /// Set the [`WindowsEnableMode`].
     /// This setting only works on Windows
-    #[allow(unused_variables)]
     pub fn set_windows_enable_mode(&mut self, mode: WindowsEnableMode) -> &mut Self {
-        #[cfg(windows)]
-        {
-            self.windows_enable_mode = mode;
-        }
+        self.windows_enable_mode = mode;
         self
     }
 
     /// Set the [`LinuxLaunchMode`].
     /// This setting only works on Linux
-    #[allow(unused_variables)]
     pub fn set_linux_launch_mode(&mut self, mode: LinuxLaunchMode) -> &mut Self {
-        #[cfg(any(target_os = "linux", target_os = "freebsd"))]
-        {
-            self.linux_launch_mode = mode;
-        }
+        self.linux_launch_mode = mode;
         self
     }
 
